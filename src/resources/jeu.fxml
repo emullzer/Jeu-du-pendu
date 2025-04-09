@@ -10,6 +10,7 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #D5E8D4;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
@@ -214,6 +215,11 @@
                         <Font name="System Bold" size="14.0" />
                      </font>
                   </Label>
+                  <VBox minWidth="10.0" prefHeight="200.0" prefWidth="190.0">
+    					<children>
+        					<fx:include source="Barre_D_outils.fxml" />
+    					</children>
+					</VBox>
                </children>
             </AnchorPane>
         </items>
