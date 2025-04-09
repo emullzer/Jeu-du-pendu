@@ -30,7 +30,7 @@
    <children>
       <ImageView fitHeight="206.0" fitWidth="817.0" layoutX="210.0" layoutY="85.0" opacity="0.76" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.valignment="CENTER">
          <image>
-            <Image url="@../../images/logo.gif" />
+            <Image url="@../../../images/logo.gif" />
          </image>
       </ImageView>
       <VBox prefHeight="334.0" prefWidth="666.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
@@ -57,7 +57,7 @@
       </VBox>
       <ImageView fitHeight="382.0" fitWidth="162.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="3" GridPane.rowIndex="1" GridPane.rowSpan="2">
          <image>
-            <Image url="@../../images/stickman.png" />
+            <Image url="@../../../images/stickman.png" />
          </image>
       </ImageView>
       <Label minHeight="-Infinity" prefHeight="54.0" prefWidth="779.0" text="                           Cliquez avec votre souris sur le bouton correspondant à l'action que vous souhaitez sélectionner. Vous pouvez entrer votre nom de joueur au dessus du bouton JOUER ou le laisser vide. " textAlignment="CENTER" wrapText="true" GridPane.columnSpan="4" GridPane.halignment="CENTER" GridPane.rowIndex="3" GridPane.valignment="CENTER" />
