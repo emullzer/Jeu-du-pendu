@@ -186,7 +186,6 @@ public class GestionJeu {
 
 	    try
 	      {
-	    	
 	    	lecteurAvecBuffer = new BufferedReader(new FileReader(nomFichierDico));
 	     }
 	    catch(FileNotFoundException exc)
