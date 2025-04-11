@@ -135,7 +135,11 @@ public class ControleurJeu{
 		try {
 			root = loader.load();
 			Stage stage = (Stage) labelMot.getScene().getWindow();
+			String mot=jeu.getMotMystere();
+			ControleurFin cf=loader.getController();
+			cf.setMot(mot);
 			stage.setScene(new Scene(root));
+			
 			
 		} catch (IOException e) {
 			e.printStackTrace();

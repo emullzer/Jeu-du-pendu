@@ -8,7 +8,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 import javafx.scene.Node;
@@ -16,15 +15,23 @@ import javafx.scene.Node;
 
 public class ControleurIntro {
 	@FXML
-	Button jouer;
+	private Button jouer;
 	
 	@FXML
 	private Label commentaire;
+	
+	
+	
+	public ControleurIntro() {
+		
+	}
 	
 	@FXML
 	private void initialize(){
 		
 	}
+	
+	
 	
 	@FXML
 	public void traiterTouche(ActionEvent e) {

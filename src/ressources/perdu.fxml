@@ -7,40 +7,44 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #D5E8D4;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
-         <center>
-            <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" BorderPane.alignment="CENTER">
-               <children>
-                  <Label layoutX="158.0" layoutY="200.0" text="Le mot mystère à trouver était :" textFill="#45736c">
-                     <font>
+<BorderPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #D5E8D4;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.ControleurFin">
+    <center>
+        <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" BorderPane.alignment="CENTER">
+            <children>
+                <Label layoutX="158.0" layoutY="200.0" text="Le mot mystère à trouver était :" textFill="#45736c">
+                    <font>
                         <Font name="Comic Sans MS" size="18.0" />
-                     </font>
-                  </Label>
-                  <ImageView fitHeight="117.0" fitWidth="371.0" layoutX="108.0" layoutY="223.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
+                    </font>
+                </Label>
+                <ImageView fitHeight="117.0" fitWidth="371.0" layoutX="108.0" layoutY="223.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
                         <Image url="@images/image_gagne3.png" />
-                     </image>
-                  </ImageView>
-                  <Label layoutX="156.0" layoutY="238.0" prefHeight="58.0" prefWidth="275.0" textAlignment="CENTER" wrapText="true">
-               <font>
-                  <Font name="Cambria Math" size="32.0" />
-               </font></Label>
-            <ImageView fitHeight="165.0" fitWidth="207.0" layoutX="410.0" layoutY="204.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@images/image_perdu2.png" />
-               </image>
-            </ImageView>
-            <ImageView fitHeight="134.0" fitWidth="443.0" layoutX="72.0" layoutY="52.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@images/image_perdu1.png" />
-               </image>
-            </ImageView>
-                  <Label contentDisplay="CENTER" layoutX="140.0" layoutY="62.0" prefHeight="112.0" prefWidth="321.0" text="Dommage… Tu feras mieux la prochaine fois !" textAlignment="CENTER" textFill="#ff8000" wrapText="true">
-                     <font>
+                    </image>
+                </ImageView>
+
+                <!-- Le Label pour afficher le mot mystère -->
+                <Label fx:id="mot" layoutX="156.0" layoutY="238.0" prefHeight="58.0" prefWidth="275.0" textAlignment="CENTER" wrapText="true">
+                    <font>
+                        <Font name="Cambria Math" size="32.0" />
+                    </font>
+                </Label>
+
+                <ImageView fitHeight="165.0" fitWidth="207.0" layoutX="410.0" layoutY="204.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@images/image_perdu2.png" />
+                    </image>
+                </ImageView>
+                <ImageView fitHeight="134.0" fitWidth="443.0" layoutX="72.0" layoutY="52.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@images/image_perdu1.png" />
+                    </image>
+                </ImageView>
+                <Label contentDisplay="CENTER" layoutX="140.0" layoutY="62.0" prefHeight="112.0" prefWidth="321.0" text="Dommage… Tu feras mieux la prochaine fois !" textAlignment="CENTER" textFill="#ff8000" wrapText="true">
+                    <font>
                         <Font name="Comic Sans MS Bold" size="24.0" />
-                     </font>
-                  </Label>
-               </children>
-            </Pane>
-         </center>
-      </BorderPane>
+                    </font>
+                </Label>
+            </children>
+        </Pane>
+    </center>
+</BorderPane>
