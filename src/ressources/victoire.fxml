@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #D5E8D4;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+         <center>
+            <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" BorderPane.alignment="CENTER">
+               <children>
+                  <Label layoutX="158.0" layoutY="214.0" text="Vous avez trouvé le mot mystère :" textFill="#45736c">
+                     <font>
+                        <Font name="Comic Sans MS" size="18.0" />
+                     </font>
+                  </Label>
+                  <ImageView fitHeight="117.0" fitWidth="371.0" layoutX="115.0" layoutY="239.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/image_gagne3.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fitHeight="137.0" fitWidth="142.0" layoutX="2.0" layoutY="207.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/dinosandcomics-dinosaur.gif" />
+                     </image>
+                  </ImageView>
+                  <Label layoutX="162.0" layoutY="254.0" prefHeight="56.0" prefWidth="275.0" textAlignment="CENTER" wrapText="true">
+               <font>
+                  <Font name="Cambria Math" size="32.0" />
+               </font></Label>
+                  <ImageView fitHeight="137.0" fitWidth="516.0" layoutX="42.0" layoutY="59.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/image_gagne2.png" />
+                     </image>
+                  </ImageView>
+                  <Label layoutX="204.0" layoutY="68.0" prefHeight="69.0" prefWidth="192.0" text="Félicitations !" textFill="#ff8000" wrapText="true">
+                     <font>
+                        <Font name="Comic Sans MS Bold" size="28.0" />
+                     </font>
+                  </Label>
+                  <ImageView fitHeight="229.0" fitWidth="197.0" layoutX="412.0" layoutY="129.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/image_gagne1.png" />
+                     </image>
+                  </ImageView>
+               </children>
+            </Pane>
+         </center>
+      </BorderPane>
