@@ -130,22 +130,21 @@ public class ControleurJeu{
 	}
 
 	private void JeuDefaite() {
-		FXMLLoader loader = new FXMLLoader(getClass().getResource("/ressources/defaite.fxml"));
-		BorderPane root;
-		try {
-			root = loader.load();
-			Stage stage = (Stage) labelMot.getScene().getWindow();
-			String mot=jeu.getMotMystere();
-			ControleurFin cf=loader.getController();
-			cf.setMot(mot);
-			stage.setScene(new Scene(root));
-			
-			
-		} catch (IOException e) {
-			e.printStackTrace();
-			commentaire.setText("Erreur lors du chargement de la page de défaite.");
-		}
-	}
+		FXMLLoader loader = new FXMLLoader(getClass().getResource("/ressources/perdu.fxml"));
+        BorderPane root;
+        try {
+            root = loader.load();
+            Stage stage = (Stage) labelMot.getScene().getWindow();
+            String mot = jeu.getMotMystere();
+            ControleurFin cf = loader.getController();
+            cf.setMot(mot);
+            stage.setScene(new Scene(root));
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            commentaire.setText("Erreur lors du chargement de la page de défaite.");
+        }
+    }
 }
 
 

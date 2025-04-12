@@ -15,14 +15,17 @@ public class ControleurFin {
 
     public void setMot(String cf) {
         this.texteMot = cf;
-
-        mot.setText(cf);
-
+        if (mot != null) {
+            mot.setText(texteMot);
+        }
     }
 
     @FXML
     private void initialize() {
-     mot.setText(texteMot);
+        if (texteMot != null) {
+            mot.setText(texteMot);
+        }
     }
+    
 }
 
