@@ -130,7 +130,7 @@ public class ControleurJeu {
     }
 
     private void JeuDefaite() {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/ressources/perdu.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/ressources/defaite.fxml"));
         BorderPane root;
         try {
             root = loader.load();
