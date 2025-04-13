@@ -33,15 +33,15 @@ public class ControleurBO {
         quitterButton.setOnAction(event -> quitterApplication());
     }
 
-    private void chargerScene(String fxmlPath) {
+    private void chargerScene(String fxml) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxml));
             Scene scene = new Scene(loader.load());
             Stage stage = (Stage) BO.getScene().getWindow();
             stage.setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();
-            System.err.println("Erreur lors du chargement de " + fxmlPath);
+            System.err.println("Erreur lors du chargement de " + fxml);
         }
     }
 
