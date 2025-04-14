@@ -36,18 +36,19 @@ public class ControleurJeu {
     private StringBuilder affichageMot;
     private String nom; 
 
-    public ControleurJeu() {
+    public ControleurJeu(GestionJeu jeu) {
+    	this.jeu = jeu;
     }
 
     @FXML
-    private void initialize() throws IOException {
-        jeu = new GestionJeu(Main.class.getResource("/ressources/dico.txt").getFile());
+    private void initialize() throws IOException {  
         jeu.InitialiserPartie();
         jeu.setNbMaxErreurs(6);
         jeu.setMotMystere(jeu.getMotMystere().toUpperCase());
 
         Image image = new Image(getClass().getResource("/ressources/images/pendu_0.png").toString());
         imagePendu.setImage(image);
+        
         commentaire.setText("Choisissez votre première lettre !");
         affichageErreurs.setText("Nombre de lettres erronées :  0 / 6");
 
@@ -91,8 +92,10 @@ public class ControleurJeu {
 
             Image image = new Image(getClass().getResource("/ressources/images/pendu_" + jeu.getNbErreurs() + ".png").toString());
             imagePendu.setImage(image);
+            
             commentaire.setText("Dommage " + nom + "! La lettre n'est pas présente dans le mot ! Il vous reste "
                     + (jeu.getNbMaxErreurs() - jeu.getNbErreurs()) + " erreurs... Essayez encore !");
+            
             affichageErreurs.setText("Nombre de lettres erronées :  " + jeu.getNbErreurs() + " / 6");
 
             if ((jeu.getNbMaxErreurs() - jeu.getNbErreurs()) <= 0) {
@@ -123,9 +126,11 @@ public class ControleurJeu {
             root = loader.load();
             Stage stage = (Stage) labelMot.getScene().getWindow();
             String mot = jeu.getMotMystere();
+            
             ControleurFin cf = loader.getController();
             cf.setMot(mot);
             cf.setFin(victoire, nom);
+           
             stage.setScene(new Scene(root));
 
         } catch (IOException e) {

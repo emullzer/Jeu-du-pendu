@@ -26,8 +26,6 @@ public class ControleurFin {
     
     @FXML
     private ImageView perso;
-    
-    private String nom;
 
 
     public ControleurFin() {

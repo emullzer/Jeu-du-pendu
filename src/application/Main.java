@@ -4,9 +4,7 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.stage.Stage;
 import javafx.scene.Scene;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.GridPane;
 
 
 
@@ -14,7 +12,13 @@ public class Main extends Application {
 	@Override
 	public void start(Stage primaryStage) {
 		try {
-			BorderPane root = FXMLLoader.load(getClass().getResource("/ressources/intro.fxml"));
+			GestionJeu jeu = new GestionJeu(Main.class.getResource("/ressources/dico.txt").getFile());
+			
+			ControleurIntro ci = new ControleurIntro(jeu);
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/ressources/intro.fxml"));
+			
+			loader.setController(ci);
+			BorderPane root = loader.load();
 			
 			Scene scene = new Scene(root,650,450);
 			scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());

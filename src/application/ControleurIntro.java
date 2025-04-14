@@ -16,8 +16,11 @@ public class ControleurIntro {
 
     @FXML
     private TextField champNom;
+    
+    private GestionJeu jeu;
 
-    public ControleurIntro() {
+    public ControleurIntro(GestionJeu jeu) {
+    	this.jeu = jeu;
     }
 
     @FXML
@@ -33,16 +36,19 @@ public class ControleurIntro {
 
     @FXML
     public void traiterTouche(ActionEvent e) {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/ressources/jeu.fxml"));
-        BorderPane root;
         try {
-            root = loader.load();
+        	ControleurJeu cj = new ControleurJeu(jeu);
+        	FXMLLoader loader = new FXMLLoader(getClass().getResource("/ressources/jeu.fxml"));
+            
+        	loader.setController(cj);
+        	BorderPane root = loader.load();
+        	
             Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow();
             
             String nom = champNom.getText().trim();
-            ControleurJeu cj = loader.getController();
             cj.setNom(nom);
             stage.setScene(new Scene(root));
+            
         } catch (IOException ex) {
             ex.printStackTrace();
             System.out.println("Erreur lors du chargement de la page de jeu.");
