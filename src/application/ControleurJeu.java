@@ -91,12 +91,12 @@ public class ControleurJeu {
 
             Image image = new Image(getClass().getResource("/ressources/images/pendu_" + jeu.getNbErreurs() + ".png").toString());
             imagePendu.setImage(image);
-            commentaire.setText("Dommage, " + nom + "! La lettre n'est pas présente dans le mot ! Il vous reste "
+            commentaire.setText("Dommage " + nom + "! La lettre n'est pas présente dans le mot ! Il vous reste "
                     + (jeu.getNbMaxErreurs() - jeu.getNbErreurs()) + " erreurs... Essayez encore !");
             affichageErreurs.setText("Nombre de lettres erronées :  " + jeu.getNbErreurs() + " / 6");
 
             if ((jeu.getNbMaxErreurs() - jeu.getNbErreurs()) <= 0) {
-                JeuDefaite();
+                chargementFin(false);
             }
         } else {
             for (int pos : positions) {
@@ -105,32 +105,19 @@ public class ControleurJeu {
             labelMot.setText(affichageMot.toString());
 
             if (nbTrouvees == 1) {
-                commentaire.setText("Bien joué, " + nom + "! Vous avez trouvé une lettre, tentez à nouveau !");
+                commentaire.setText("Bien joué " + nom + "! Vous avez trouvé une lettre, tentez à nouveau !");
             } else {
-                commentaire.setText("Bravo, " + nom + "! Cette lettre est présente plusieurs fois dans le mot !");
+                commentaire.setText("Wow " + nom + "! Cette lettre est présente plusieurs fois dans le mot !");
             }
             if (jeu.ToutTrouve()) {
-                JeuVictoire();
+                chargementFin(true);
             }
         }
     }
 
-    private void JeuVictoire() {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/ressources/victoire.fxml"));
-        BorderPane root;
-        try {
-            root = loader.load();
-            Stage stage = (Stage) labelMot.getScene().getWindow();
-            stage.setScene(new Scene(root));
 
-        } catch (IOException e) {
-            e.printStackTrace();
-            commentaire.setText("Erreur lors du chargement de la page de victoire.");
-        }
-    }
-
-    private void JeuDefaite() {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/ressources/defaite.fxml"));
+    private void chargementFin(boolean victoire) {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/ressources/fin.fxml"));
         BorderPane root;
         try {
             root = loader.load();
@@ -138,11 +125,12 @@ public class ControleurJeu {
             String mot = jeu.getMotMystere();
             ControleurFin cf = loader.getController();
             cf.setMot(mot);
+            cf.setFin(victoire, nom);
             stage.setScene(new Scene(root));
 
         } catch (IOException e) {
             e.printStackTrace();
-            commentaire.setText("Erreur lors du chargement de la page de défaite.");
+            commentaire.setText("Erreur lors du chargement de la page de fin.");
         }
     }
 
@@ -151,5 +139,9 @@ public class ControleurJeu {
         	nom="";
         }
         else {nom=nom2;}
+    }
+    
+    public String getNom() {
+    	return nom;
     }
 }

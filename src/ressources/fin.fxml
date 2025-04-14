@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Rectangle2D?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefWidth="620.0" style="-fx-background-color: #D5E8D4;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.ControleurFin">
+         <center>
+            <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="390.0" prefWidth="620.0" BorderPane.alignment="CENTER">
+               <children>
+            <VBox alignment="CENTER" layoutX="68.0" layoutY="32.0" prefHeight="331.0" prefWidth="485.0">
+               <children>
+                  <StackPane prefHeight="100.0" prefWidth="493.0">
+                     <children>
+                        <ImageView fx:id="banderole" fitHeight="106.0" fitWidth="473.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
+                           <StackPane.margin>
+                              <Insets />
+                           </StackPane.margin>
+                        </ImageView>
+                              <Label fx:id="labelBanderole" alignment="CENTER" contentDisplay="TEXT_ONLY" prefHeight="80.0" prefWidth="300.0" textAlignment="CENTER" textFill="#ff8000" wrapText="true" StackPane.alignment="CENTER">
+                                 <font>
+                                    <Font name="Comic Sans MS Bold" size="24.0" />
+                                 </font>
+                           <StackPane.margin>
+                              <Insets top="-7.0" />
+                           </StackPane.margin>
+                              </Label>
+                     </children>
+                     <VBox.margin>
+                        <Insets top="-40.0" />
+                     </VBox.margin>
+                  </StackPane>
+                        <Label fx:id="label" alignment="CENTER" contentDisplay="TEXT_ONLY" prefHeight="25.0" prefWidth="297.0" textAlignment="CENTER" textFill="#45736c">
+                           <font>
+                              <Font name="Comic Sans MS" size="18.0" />
+                           </font>
+                     <VBox.margin>
+                        <Insets top="50.0" />
+                     </VBox.margin>
+                        </Label>
+                  <StackPane prefHeight="87.0" prefWidth="485.0">
+                     <children>
+                              <ImageView fx:id="imageMot" fitHeight="117.0" fitWidth="371.0" pickOnBounds="true" preserveRatio="true" StackPane.alignment="CENTER">
+                                 <image>
+                                    <Image url="@images/image_zoneMot.png" />
+                                 </image>
+                           <StackPane.margin>
+                              <Insets />
+                           </StackPane.margin>
+                              </ImageView>
+                              <Label fx:id="mot" alignment="CENTER" contentDisplay="TEXT_ONLY" prefHeight="58.0" prefWidth="275.0" textAlignment="CENTER" wrapText="true" StackPane.alignment="CENTER">
+                           <font>
+                              <Font name="Cambria Math" size="32.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                  </StackPane>
+               </children>
+            </VBox>
+            <ImageView fx:id="dino" fitHeight="145.0" fitWidth="153.0" layoutX="3.0" layoutY="197.0" pickOnBounds="true" preserveRatio="true" />
+            <ImageView fx:id="perso" fitHeight="233.0" fitWidth="196.0" layoutX="428.0" layoutY="129.0" pickOnBounds="true" preserveRatio="true">
+               <viewport>
+                  <Rectangle2D />
+               </viewport>
+            </ImageView>
+               </children>
+            </Pane>
+         </center>
+   <top>
+      <HBox alignment="CENTER_RIGHT" BorderPane.alignment="CENTER_RIGHT">
+      	<children>
+           <fx:include source="Barre_D_outils.fxml" />
+        </children>
+      </HBox>
+   </top>
+      </BorderPane>
