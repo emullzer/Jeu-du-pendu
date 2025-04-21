@@ -92,6 +92,7 @@ public class ControleurOptions {
 	        return hbox;
 	    }
 	    
+	    @FXML
 	    private void importerFichier() {
 	    	gestion.choisirFichier();
 	    }
@@ -99,7 +100,7 @@ public class ControleurOptions {
 	    private void changerModeFenetre(RadioButton r) {
 	    	String mode = r.getText();
 	    	Stage stage = (Stage) r.getScene().getWindow();
-	    	gestion.setMode(stage,mode);
+	    	gestion.setMode(mode);
 	    }
 
 	    

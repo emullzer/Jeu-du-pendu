@@ -58,7 +58,6 @@
                                     <Font name="Comic Sans MS" size="14.0" />
                                  </font>
                               </Label>
-                              <toggleGroup fx:id="resolution"/>
                               <RadioButton fx:id="radioFenetre" mnemonicParsing="false" prefHeight="32.0" prefWidth="61.0" text="Fenêtré" toggleGroup="$resolution">
                                  <HBox.margin>
                                     <Insets right="15.0" />

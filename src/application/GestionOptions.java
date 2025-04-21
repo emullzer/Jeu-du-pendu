@@ -8,14 +8,18 @@ import javafx.stage.Stage;
 public class GestionOptions {
 
 
+	private Stage stage;
     private double taillePolice = 14;
     private String dico = "dico.txt";
     private String potence = "pendu";
     private String mode = "Fenêtré";
 
-    public void setTaillePolice(double taille) {
+   
+    
+
+	public void setTaillePolice(double taille) {
         this.taillePolice = taille;
-        System.out.println("Taille enregistrée : " + taille);
+        
     }
 
     public double getTaillePolice() {
@@ -58,7 +62,7 @@ public class GestionOptions {
     	return mode;
     }
     
-    public void setMode(Stage stage, String mode)
+    public void setMode(String mode)
     {
     	if(mode == "Fenêtré")
     	{
@@ -67,6 +71,11 @@ public class GestionOptions {
     	else {
     		stage.setFullScreen(false);
     	}
+    }
+    
+    public void setStage(Stage stage)
+    {
+    	this.stage =stage;
     }
        
     
