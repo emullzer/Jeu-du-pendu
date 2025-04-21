@@ -30,7 +30,7 @@ public class ControleurBO {
     @FXML
     private void initialize() {
         rejouerButton.setOnAction(event -> chargerScene("/ressources/jeu.fxml"));
-        parametresButton.setOnAction(event -> chargerScene("/ressources/parametres.fxml"));
+        parametresButton.setOnAction(event -> chargerScene("/ressources/options.fxml"));
         aideButton.setOnAction(event -> {
             Alert dialogA = new Alert(Alert.AlertType.INFORMATION);
             dialogA.setTitle("Aide");
