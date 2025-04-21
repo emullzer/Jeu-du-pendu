@@ -20,7 +20,7 @@ public class Jeu {
 		   Vector<Integer> pos; 
 	
 		   //pour g�rer le jeu
-		    GestionJeu jeu = new GestionJeu(Jeu.class.getResource("Dictionnaires/dico.txt").getFile());
+		    GestionJeu jeu = new GestionJeu(Jeu.class.getResource("dico.txt").getFile());
 	      
 		   
 		   quitterJeu = false;
