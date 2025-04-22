@@ -22,13 +22,13 @@ public class GestionOptions {
     private double taillePolice;
     private String dico;
     private Potence potence;
-    private boolean fenetre;
+    private boolean ecran;
 
    public GestionOptions() {
 	   setTaillePolice(14);
 	   setDico("dico.txt");
 	   setPotence(Potence.PENDU);
-	   setFenetre(true);
+	   setPleinEcran(false);
    }
 
 	public void setTaillePolice(double taille) {
@@ -60,14 +60,14 @@ public class GestionOptions {
     	return this.potence;
     }
     
-    public boolean getFenetre()
+    public boolean isPleinEcran()
     {
-    	return fenetre;
+    	return ecran;
     }
     
-    public void setFenetre(boolean fenetre)
+    public void setPleinEcran(boolean ecran)
     {
-    	this.fenetre = fenetre;
+    	this.ecran = ecran;
     }
     
     

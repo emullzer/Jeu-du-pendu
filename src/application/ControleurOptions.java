@@ -40,7 +40,7 @@ public class ControleurOptions {
 	    @FXML
 	    private ToggleGroup resolution;
 	    
-	    private boolean fenetre;
+	    private boolean ecran;
 	    private Potence potence;
 	    private String cheminDico;
 	    
@@ -52,12 +52,20 @@ public class ControleurOptions {
 
 	    @FXML
 	    public void initialize() {
+	    	ecran = gestion.isPleinEcran();
+	    	potence = gestion.getPotence();
+	    	cheminDico = gestion.getDico();
 	        
+	    	if (ecran) {
+	    	    radioPleinEcran.setSelected(true);
+	    	} else {
+	    	    radioFenetre.setSelected(true);
+	    	}
 	        resolution = new ToggleGroup();
 	        radioFenetre.setToggleGroup(resolution);
 	        radioPleinEcran.setToggleGroup(resolution);
 	        resolution.selectedToggleProperty().addListener((obs, bouton1, bouton2) -> {
-	        	fenetre = modeFenetre((RadioButton)bouton2);
+	        	ecran = modeFenetre((RadioButton)bouton2);
 	        });
 	   
 	        sliderTaillePolice.setMin(10);
@@ -77,7 +85,12 @@ public class ControleurOptions {
 	        HBox tracteur = creerItem("/ressources/images/tracteur_6.png", "Tracteur");
 
 	        listChoix.getItems().addAll(pendu,tracteur);
-	        //listChoix.getSelectionModel().select(pendu);
+	        
+	        if (potence.toString().equals("pendu")) {
+	        	listChoix.getSelectionModel().select(pendu);
+	    	} else {
+	    		listChoix.getSelectionModel().select(tracteur);
+	    	}
 	        
 	        listChoix.getSelectionModel().selectedItemProperty().addListener((obs, Val1, Val2) -> {
 	            if (Val2 != null) {
@@ -121,14 +134,14 @@ public class ControleurOptions {
 	    
 	    private boolean modeFenetre(RadioButton r) {
 	    	String mode = r.getText();
-	    	if (mode == "Fenêtré") {return true;}
+	    	if (mode == "Fenêtré") {return false;}
 	    	else { 
-	    		return false;
+	    		return true;
 	    	}
 	    }
 	    
 	    public GestionOptions getOptionsModifiees(){
-	    	gestion.setFenetre(fenetre);
+	    	gestion.setPleinEcran(ecran);
 	    	gestion.setTaillePolice(sliderTaillePolice.getValue());
 	    	gestion.setDico(cheminDico);
 	    	gestion.setPotence(potence);

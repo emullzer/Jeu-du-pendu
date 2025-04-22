@@ -44,7 +44,7 @@ public class Navigation {
             //cj.setNom(jeu.getNomJoueur());
         	
             stage.setScene(new Scene(root,650,450));
-            stage.setFullScreen(!options.getFenetre());
+            stage.setFullScreen(options.isPleinEcran());
 		}catch(IOException e) {
 			e.printStackTrace();
 		}
@@ -62,7 +62,7 @@ public class Navigation {
         cf.setFin(victoire,jeu.getNomJoueur());
        
         stage.setScene(new Scene(root,650,450));
-        stage.setFullScreen(!options.getFenetre());
+        stage.setFullScreen(options.isPleinEcran());
     } catch (IOException e) {
         e.printStackTrace();
     	}
@@ -100,7 +100,7 @@ public class Navigation {
             cancelButtonNode.setVisible(false);
             cancelButtonNode.setManaged(false);
             
-            stage.setFullScreen(!options.getFenetre());
+            stage.setFullScreen(options.isPleinEcran());
             dialog.showAndWait();
 
         } catch (IOException e) {
