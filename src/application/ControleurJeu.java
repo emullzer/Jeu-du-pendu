@@ -44,6 +44,7 @@ public class ControleurJeu {
         jeu.InitialiserPartie();
         jeu.setNbMaxErreurs(6);
         jeu.setMotMystere(jeu.getMotMystere().toUpperCase());
+        jeu.ChangerDico(options.getDico());
 
         Image image = new Image(getClass().getResource("/ressources/images/"+ options.getPotence().toString() +"_0.png").toString());
         imagePendu.setImage(image);
