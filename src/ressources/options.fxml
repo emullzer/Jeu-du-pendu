@@ -130,5 +130,7 @@
    <buttonTypes>
       <ButtonType fx:constant="FINISH" />
       <ButtonType fx:constant="APPLY" />
+      <ButtonType fx:id="resetButtonType" text="Réinitialiser" />
+      
    </buttonTypes>
 </DialogPane>

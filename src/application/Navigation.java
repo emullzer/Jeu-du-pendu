@@ -85,15 +85,24 @@ public class Navigation {
             ButtonType applyType  = ButtonType.APPLY;   
             ButtonType finishType = ButtonType.FINISH;  
             ButtonType cancelType = new ButtonType("Annuler", ButtonData.CANCEL_CLOSE);
+            ButtonType resetType=new ButtonType("Réinitialiser");
             
-            pane.getButtonTypes().setAll(finishType,applyType,cancelType);
-
+            pane.getButtonTypes().setAll(finishType,applyType,cancelType,resetType);
+            
+            
             Button btnApply  = (Button) pane.lookupButton(applyType);
             
             btnApply.addEventFilter(ActionEvent.ACTION, ev -> {
                 GestionOptions modif = co.getOptionsModifiees();
                 setGestionOptions(modif);
                 ev.consume();
+            });
+            
+            Button btnReset=(Button) pane.lookupButton(resetType);
+            
+            btnReset.addEventFilter(ActionEvent.ACTION,ev ->{
+            	co.reinitialiser();
+            	ev.consume();
             });
             
             Button cancelButtonNode = (Button) pane.lookupButton(cancelType);

@@ -40,6 +40,8 @@ public class ControleurOptions {
 	    @FXML
 	    private ToggleGroup resolution;
 	    
+	    
+	    
 	    private boolean ecran;
 	    private Potence potence;
 	    private String cheminDico;
@@ -147,5 +149,18 @@ public class ControleurOptions {
 	    	gestion.setPotence(potence);
 	  
 	    	return gestion;
+	    }
+	    public void reinitialiser() {
+	    	gestion.setTaillePolice(14);
+	    	gestion.setDico("dico.txt");
+	    	gestion.setPotence(Potence.PENDU);
+	    	gestion.setPleinEcran(false);
+	    	
+	    	radioFenetre.setSelected(true);
+	    	listChoix.getSelectionModel().select(0);
+	    	sliderTaillePolice.setValue(14);
+	    	
+	    	
+	    	
 	    }
 }
