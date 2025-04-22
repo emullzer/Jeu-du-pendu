@@ -1,8 +1,10 @@
 package application;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Vector;
 
+import javafx.animation.PauseTransition;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -11,6 +13,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
+import javafx.util.Duration;
 
 public class ControleurJeu {
 
@@ -44,7 +47,7 @@ public class ControleurJeu {
         jeu.InitialiserPartie();
         jeu.setNbMaxErreurs(6);
         jeu.setMotMystere(jeu.getMotMystere().toUpperCase());
-        jeu.ChangerDico(options.getDico());
+        jeu.ConstruireDico(options.getDico());
 
         Image image = new Image(getClass().getResource("/ressources/images/"+ options.getPotence().toString() +"_0.png").toString());
         imagePendu.setImage(image);
@@ -119,7 +122,10 @@ public class ControleurJeu {
     }
 
     private void chargementFin(boolean victoire) {
-        Navigation.afficherFin(victoire);
+    	
+    	PauseTransition pause = new PauseTransition(Duration.seconds(1));
+        pause.setOnFinished(event -> Navigation.afficherFin(victoire));
+        pause.play();
     }
     
 }
