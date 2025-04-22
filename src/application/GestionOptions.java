@@ -1,21 +1,35 @@
  package application;
 
-import java.io.File;
-
-import javafx.stage.FileChooser;
-import javafx.stage.Stage;
-
 public class GestionOptions {
+	
+	public enum Potence{
+		PENDU("pendu"), 
+		TRACTEUR("tracteur");
+		 
+		private final String texte;
 
+		    Potence(String texte) {
+		        this.texte = texte;
+		    }
 
-	private Stage stage;
-    private double taillePolice = 14;
-    private String dico = "dico.txt";
-    private String potence = "pendu";
-    private String mode = "Fenêtré";
+		    @Override
+		    public String toString() {
+		        return texte;
+		    }
+		}
+		
 
-   
-    
+    private double taillePolice;
+    private String dico;
+    private Potence potence;
+    private boolean fenetre;
+
+   public GestionOptions() {
+	   setTaillePolice(14);
+	   setDico("dico.txt");
+	   setPotence(Potence.PENDU);
+	   setFenetre(true);
+   }
 
 	public void setTaillePolice(double taille) {
         this.taillePolice = taille;
@@ -36,47 +50,25 @@ public class GestionOptions {
     	return this.dico;
     }
 
-    public void setPotence(String p)
+    public void setPotence(Potence p)
     {
     	this.potence = p;
     }
     
-    public String getPotence()
+    public Potence getPotence()
     {
     	return this.potence;
     }
     
-    
-    public void choisirFichier() {
-        FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Importer un fichier");
-
-        File fichier = fileChooser.showOpenDialog(new Stage());
-        if (fichier != null) {
-            System.out.println("Fichier sélectionné : " + fichier.getAbsolutePath());
-        }
-    }
-    
-    public String getMode()
+    public boolean getFenetre()
     {
-    	return mode;
+    	return fenetre;
     }
     
-    public void setMode(String mode)
+    public void setFenetre(boolean fenetre)
     {
-    	if(mode == "Fenêtré")
-    	{
-    		stage.setFullScreen(true);
-    	}
-    	else {
-    		stage.setFullScreen(false);
-    	}
+    	this.fenetre = fenetre;
     }
     
-    public void setStage(Stage stage)
-    {
-    	this.stage =stage;
-    }
-       
     
 }

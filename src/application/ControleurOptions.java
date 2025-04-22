@@ -2,6 +2,7 @@ package application;
 
 import java.io.File;
 
+import application.GestionOptions.Potence;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -31,12 +32,17 @@ public class ControleurOptions {
 	    private Label labelExemple;
 
 	    @FXML
-	    private Button btnImporterFichier;
+	    private Button importButton;
 
 	    @FXML
 	    private ListView<HBox> listChoix; 
+	    
 	    @FXML
 	    private ToggleGroup resolution;
+	    
+	    private boolean fenetre;
+	    private Potence potence;
+	    private String cheminDico;
 	    
 	    private final GestionOptions gestion;
 
@@ -51,7 +57,7 @@ public class ControleurOptions {
 	        radioFenetre.setToggleGroup(resolution);
 	        radioPleinEcran.setToggleGroup(resolution);
 	        resolution.selectedToggleProperty().addListener((obs, bouton1, bouton2) -> {
-	        	changerModeFenetre((RadioButton)bouton2);
+	        	fenetre = modeFenetre((RadioButton)bouton2);
 	        });
 	   
 	        sliderTaillePolice.setMin(10);
@@ -64,18 +70,22 @@ public class ControleurOptions {
 	            gestion.setTaillePolice(Val2.doubleValue());
 	            labelExemple.setStyle("-fx-font-size: " + Val2 + "px;");
 	        });
+	        
 	        listChoix.getItems().clear();
 
 	        HBox pendu = creerItem("/ressources/images/pendu_6.png", "Classique");
 	        HBox tracteur = creerItem("/ressources/images/tracteur_6.png", "Tracteur");
 
 	        listChoix.getItems().addAll(pendu,tracteur);
+	        //listChoix.getSelectionModel().select(pendu);
 	        
 	        listChoix.getSelectionModel().selectedItemProperty().addListener((obs, Val1, Val2) -> {
 	            if (Val2 != null) {
 	            	Node node = Val2.getChildren().get(1);
 	            	String nomPotence = ((Label)node).getText();
-	            	gestion.setPotence(nomPotence);
+	            	
+	            	if (nomPotence.equals("Classique")){potence = Potence.PENDU ;}
+	            	else {potence = Potence.TRACTEUR; }
 	            }
 	        });
 	    }
@@ -94,15 +104,35 @@ public class ControleurOptions {
 	    
 	    @FXML
 	    private void importerFichier() {
-	    	gestion.choisirFichier();
-	    }
-	    
-	    private void changerModeFenetre(RadioButton r) {
-	    	String mode = r.getText();
-	    	Stage stage = (Stage) r.getScene().getWindow();
-	    	gestion.setMode(mode);
-	    }
+	    	FileChooser fileChooser = new FileChooser();
+	        fileChooser.setTitle("Choisir un dictionnaire (.txt)");
+	        
+	        fileChooser.getExtensionFilters().add(
+	            new FileChooser.ExtensionFilter("Fichiers texte", "*.txt")
+	        );
+	        
+	        Stage stage = (Stage) importButton.getScene().getWindow();
+	        File fichier = fileChooser.showOpenDialog(stage);
 
+	        if (fichier != null) {
+	            cheminDico = fichier.getAbsolutePath();      
+	        }
+	    }
 	    
+	    private boolean modeFenetre(RadioButton r) {
+	    	String mode = r.getText();
+	    	if (mode == "Fenêtré") {return true;}
+	    	else { 
+	    		return false;
+	    	}
+	    }
 	    
+	    public GestionOptions getOptionsModifiees(){
+	    	gestion.setFenetre(fenetre);
+	    	gestion.setTaillePolice(sliderTaillePolice.getValue());
+	    	gestion.setDico(cheminDico);
+	    	gestion.setPotence(potence);
+	  
+	    	return gestion;
+	    }
 }

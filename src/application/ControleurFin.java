@@ -27,6 +27,8 @@ public class ControleurFin {
     @FXML
     private ImageView perso;
 
+ // private GestionOptions options; s'il on voulait comme champ options on pourrait le passer par le constructeur de la classe (comme pour jeu) cela permettrait d'effectuer les changements des options sur la page fin(ex taille caractère,...
+
 
     public ControleurFin() {
     }

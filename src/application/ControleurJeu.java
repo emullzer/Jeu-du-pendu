@@ -6,14 +6,11 @@ import java.util.Vector;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
-import javafx.stage.Stage;
 
 public class ControleurJeu {
 
@@ -32,12 +29,14 @@ public class ControleurJeu {
     @FXML
     private Label affichageErreurs;
 
-    private GestionJeu jeu;
     private StringBuilder affichageMot;
-    private String nom; 
 
-    public ControleurJeu(GestionJeu jeu) {
+    private GestionJeu jeu;
+	private GestionOptions options; 
+
+    public ControleurJeu(GestionJeu jeu, GestionOptions options) {
     	this.jeu = jeu;
+    	this.options = options;
     }
 
     @FXML
@@ -46,7 +45,7 @@ public class ControleurJeu {
         jeu.setNbMaxErreurs(6);
         jeu.setMotMystere(jeu.getMotMystere().toUpperCase());
 
-        Image image = new Image(getClass().getResource("/ressources/images/pendu_0.png").toString());
+        Image image = new Image(getClass().getResource("/ressources/images/"+ options.getPotence().toString() +"_0.png").toString());
         imagePendu.setImage(image);
         
         commentaire.setText("Choisissez votre première lettre !");
@@ -90,10 +89,10 @@ public class ControleurJeu {
         if (nbTrouvees == 0) {
             jeu.MAJNbErreurs();
 
-            Image image = new Image(getClass().getResource("/ressources/images/pendu_" + jeu.getNbErreurs() + ".png").toString());
+            Image image = new Image(getClass().getResource("/ressources/images/"+ options.getPotence().toString()+"_" + jeu.getNbErreurs() + ".png").toString());
             imagePendu.setImage(image);
             
-            commentaire.setText("Dommage " + nom + "! La lettre n'est pas présente dans le mot ! Il vous reste "
+            commentaire.setText("Dommage " + jeu.getNomJoueur() + "! La lettre n'est pas présente dans le mot ! Il vous reste "
                     + (jeu.getNbMaxErreurs() - jeu.getNbErreurs()) + " erreurs... Essayez encore !");
             
             affichageErreurs.setText("Nombre de lettres erronées :  " + jeu.getNbErreurs() + " / 6");
@@ -108,9 +107,9 @@ public class ControleurJeu {
             labelMot.setText(affichageMot.toString());
 
             if (nbTrouvees == 1) {
-                commentaire.setText("Bien joué " + nom + "! Vous avez trouvé une lettre, tentez à nouveau !");
+                commentaire.setText("Bien joué " + jeu.getNomJoueur() + "! Vous avez trouvé une lettre, tentez à nouveau !");
             } else {
-                commentaire.setText("Wow " + nom + "! Cette lettre est présente plusieurs fois dans le mot !");
+                commentaire.setText("Wow " + jeu.getNomJoueur() + "! Cette lettre est présente plusieurs fois dans le mot !");
             }
             if (jeu.ToutTrouve()) {
                 chargementFin(true);
@@ -118,35 +117,8 @@ public class ControleurJeu {
         }
     }
 
-
     private void chargementFin(boolean victoire) {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/ressources/fin.fxml"));
-        BorderPane root;
-        try {
-            root = loader.load();
-            Stage stage = (Stage) labelMot.getScene().getWindow();
-            String mot = jeu.getMotMystere();
-            
-            ControleurFin cf = loader.getController();
-            cf.setMot(mot);
-            cf.setFin(victoire, nom);
-           
-            stage.setScene(new Scene(root));
-
-        } catch (IOException e) {
-            e.printStackTrace();
-            commentaire.setText("Erreur lors du chargement de la page de fin.");
-        }
-    }
-
-    public void setNom(String nom2) {
-        if(nom2==null) {
-        	nom="";
-        }
-        else {nom=nom2;}
+        Navigation.afficherFin(victoire);
     }
     
-    public String getNom() {
-    	return nom;
-    }
 }
