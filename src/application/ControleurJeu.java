@@ -13,6 +13,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.text.Font;
 import javafx.util.Duration;
 
 public class ControleurJeu {
@@ -44,10 +45,11 @@ public class ControleurJeu {
 
     @FXML
     private void initialize() throws IOException {  
+    	jeu.ConstruireDico(options.getDico());	
         jeu.InitialiserPartie();
         jeu.setNbMaxErreurs(6);
         jeu.setMotMystere(jeu.getMotMystere().toUpperCase());
-        jeu.ConstruireDico(options.getDico());
+        
 
         Image image = new Image(getClass().getResource("/ressources/images/"+ options.getPotence().toString() +"_0.png").toString());
         imagePendu.setImage(image);
@@ -60,6 +62,7 @@ public class ControleurJeu {
             affichageMot.append("_ ");
         }
         labelMot.setText(affichageMot.toString());
+        labelMot.setFont(new Font("System",options.getTaillePolice()));
 
         rootPane.setOnKeyPressed(event -> {
             String touche = event.getText().toUpperCase();

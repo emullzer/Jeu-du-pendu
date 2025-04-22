@@ -25,8 +25,8 @@ public class GestionOptions {
     private boolean ecran;
 
    public GestionOptions() {
-	   setTaillePolice(14);
-	   setDico("dico.txt");
+	   setTaillePolice(40);
+	   setDico("src/ressources/dico.txt");
 	   setPotence(Potence.PENDU);
 	   setPleinEcran(false);
    }

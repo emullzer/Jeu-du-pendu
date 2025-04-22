@@ -184,16 +184,19 @@ public class GestionJeu {
 		BufferedReader lecteurAvecBuffer = null;
 	    String ligne;
 
+	    
 	    try
 	      {
+	    	this.dico.clear();
 	    	lecteurAvecBuffer = new BufferedReader(new FileReader(nomFichierDico));
 	     }
 	    catch(FileNotFoundException exc)
 	      {
 	    	System.out.println("Erreur d'ouverture");
 	      }
-	    while ((ligne = lecteurAvecBuffer.readLine()) != null)
-	      this.dico.add(ligne);
+	    while ((ligne = lecteurAvecBuffer.readLine()) != null) {
+	    	this.dico.add(ligne);
+	    }
 	    lecteurAvecBuffer.close();
 	}
 	
@@ -202,11 +205,7 @@ public class GestionJeu {
 	 * @param nomFichierDico : nom du nouveau dictionnaire
 	 * @throws IOException
 	 */
-	public void ChangerDico(String nomFichierDico) throws IOException
-	{
-		this.dico.clear();
-		this.ConstruireDico(nomFichierDico);
-	}
+	
 
 	/**
 	 * choisit le mot � deviner dans l'ensemble des mot � deviner

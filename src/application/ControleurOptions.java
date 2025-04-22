@@ -71,7 +71,7 @@ public class ControleurOptions {
 	        });
 	   
 	        sliderTaillePolice.setMin(10);
-	        sliderTaillePolice.setMax(40);
+	        sliderTaillePolice.setMax(60);
 	        sliderTaillePolice.setValue(gestion.getTaillePolice()); 
 
 	        labelExemple.setStyle("-fx-font-size: " + gestion.getTaillePolice() + "px;");
@@ -130,13 +130,16 @@ public class ControleurOptions {
 	        File fichier = fileChooser.showOpenDialog(stage);
 
 	        if (fichier != null) {
-	            cheminDico = fichier.getAbsolutePath();      
+	            cheminDico = fichier.getAbsolutePath(); 
+	          
+	            
 	        }
 	    }
 	    
 	    private boolean modeFenetre(RadioButton r) {
 	    	String mode = r.getText();
-	    	if (mode == "Fenêtré") {return false;}
+	    	System.out.println(mode);
+	    	if (r == radioFenetre) {return false;}
 	    	else { 
 	    		return true;
 	    	}
@@ -152,13 +155,13 @@ public class ControleurOptions {
 	    }
 	    public void reinitialiser() {
 	    	gestion.setTaillePolice(14);
-	    	gestion.setDico("dico.txt");
+	    	gestion.setDico("src/ressources/dico.txt");
 	    	gestion.setPotence(Potence.PENDU);
 	    	gestion.setPleinEcran(false);
 	    	
 	    	radioFenetre.setSelected(true);
 	    	listChoix.getSelectionModel().select(0);
-	    	sliderTaillePolice.setValue(14);
+	    	sliderTaillePolice.setValue(14);   	
 	    	
 	    	
 	    	
